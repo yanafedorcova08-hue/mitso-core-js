@@ -137,20 +137,21 @@ function getDay(day, isLeap) {
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
   ];
-
   const daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
   if (isLeap) {
     daysInMonth[1] = 29;
   }
 
-  let remainingDays = day;
   let monthIndex = 0;
+  let remainingDays = day;
 
-  while (remainingDays > daysInMonth[monthIndex]) {
-    remainingDays -= daysInMonth[monthIndex];
-    monthIndex++;
-  }
+  // Используем findIndex вместо while
+  monthIndex = daysInMonth.findIndex((days) => {
+    if (remainingDays <= days) return true;
+    remainingDays -= days;
+    return false;
+  });
 
   return `${months[monthIndex]}, ${remainingDays}`;
 }
