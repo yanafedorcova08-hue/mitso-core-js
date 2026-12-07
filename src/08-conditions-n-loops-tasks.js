@@ -161,7 +161,7 @@ function isInsideCircle(circle, point) {
   const dx = point.x - circle.center.x;
   const dy = point.y - circle.center.y;
   const distance = Math.sqrt(dx * dx + dy * dy);
-  return distance < circle.radius; 
+  return distance < circle.radius;
 }
 
 /**
@@ -244,7 +244,8 @@ function reverseString(str) {
  *   34143 => 34143
  */
 function reverseInteger(num) {
-  const reversedStr = Math.abs(num).toString().split('').reverse().join('');
+  const reversedStr = Math.abs(num).toString().split('').reverse()
+    .join('');
   return parseInt(reversedStr, 10) * Math.sign(num);
 }
 
@@ -272,7 +273,7 @@ function isCreditCardNumber(ccn) {
   const str = String(ccn);
   let sum = 0;
   let isSecond = false;
-  
+
   for (let i = str.length - 1; i >= 0; i -= 1) {
     let digit = parseInt(str[i], 10);
     if (isSecond) {
@@ -330,8 +331,10 @@ function getDigitalRoot(num) {
  */
 function isBracketsBalanced(str) {
   const stack = [];
-  const pairs = { ']': '[', ')': '(', '}': '{', '>': '<' };
-  
+  const pairs = {
+    ']': '[', ')': '(', '}': '{', '>': '<',
+  };
+
   for (let i = 0; i < str.length; i += 1) {
     const char = str[i];
     if (['[', '(', '{', '<'].includes(char)) {
@@ -381,7 +384,7 @@ function toNaryString(num, n) {
  */
 function getCommonDirectoryPath(pathes) {
   if (pathes.length === 0) return '';
-  
+
   const splitPaths = pathes.map((p) => p.split('/'));
   const firstPath = splitPaths[0];
   let commonLength = 0;

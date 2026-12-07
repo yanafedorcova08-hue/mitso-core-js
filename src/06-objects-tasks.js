@@ -197,7 +197,7 @@ const cssSelectorBuilder = {
     const s1 = selector1.stringify();
     const s2 = selector2.stringify();
     const combined = `${s1} ${combinator} ${s2}`;
-    
+
     return {
       stringify() {
         return combined;

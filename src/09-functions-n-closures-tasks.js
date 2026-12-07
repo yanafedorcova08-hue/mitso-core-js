@@ -61,7 +61,7 @@ function getPowerFunction(exponent) {
  */
 function getPolynom(...coefficients) {
   if (coefficients.length === 0) return null;
-  
+
   return (x) => {
     let result = 0;
     const power = coefficients.length - 1;
@@ -89,7 +89,7 @@ function getPolynom(...coefficients) {
 function memoize(func) {
   let cachedResult;
   let isCached = false;
-  
+
   return (...args) => {
     if (!isCached) {
       cachedResult = func(...args);

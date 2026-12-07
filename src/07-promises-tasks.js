@@ -39,7 +39,6 @@ function willYouMarryMe(isPositiveAnswer) {
   });
 }
 
-
 /**
  * Return Promise object that should be resolved with array containing plain values.
  * Function receive an array of Promise objects.
@@ -100,16 +99,12 @@ function getFastestPromise(array) {
  *
  */
 function chainPromises(array, action) {
-  return array.reduce((acc, promise) => {
-    return acc.then((result) => {
-      return promise
-        .then((value) => {
-          if (result === undefined) return value;
-          return action(result, value);
-        })
-        .catch(() => result); 
-    });
-  }, Promise.resolve());
+  return array.reduce((acc, promise) => acc.then((result) => promise
+    .then((value) => {
+      if (result === undefined) return value;
+      return action(result, value);
+    })
+    .catch(() => result)), Promise.resolve());
 }
 
 module.exports = {
